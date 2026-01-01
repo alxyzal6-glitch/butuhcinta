@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOMBLO KARATAN - CARI PACAR TOBLUT</title>
+    <style>
+        :root {
+            --primary: #ff3366;
+            --secondary: #ff9900;
+            --accent: #33ccff;
+            --dark: #1a1a2e;
+            --light: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Background efek */
+        .bg-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: var(--primary);
+            font-size: 24px;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Main container */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        /* Welcome screen */
+        .welcome-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .welcome-title {
+            font-size: 5em;
+            color: var(--primary);
+            text-shadow: 0 0 30px var(--primary);
+            margin-bottom: 30px;
+            animation: pulse 2s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+        
+        .welcome-subtitle {
+            font-size: 2em;
+            color: var(--accent);
+            margin-bottom: 50px;
+            max-width: 800px;
+            line-height: 1.5;
+        }
+        
+        .enter-button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 25px 60px;
+            font-size: 2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 40px;
+            box-shadow: 0 20px 50px rgba(255, 51, 102, 0.4);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        
+        .enter-button:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 30px 70px rgba(255, 51, 102, 0.6);
+        }
+        
+        .enter-button::after {
+            content: '💘';
+            position: absolute;
+            right: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.8em;
+            transition: right 0.5s;
+        }
+        
+        .enter-button:hover::after {
+            right: 40px;
+        }
+        
+        /* Main content (hidden initially) */
+        .main-content {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Header section */
+        .header-section {
+            background: rgba(255, 51, 102, 0.1);
+            padding: 50px;
+            border-radius: 30px;
+            margin-bottom: 50px;
+            border: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 51, 102, 0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .main-title {
+            font-size: 3.5em;
+            color: var(--primary);
+            margin-bottom: 20px;
+            position: relative;
+            text-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.8em;
+            color: var(--accent);
+            margin-bottom: 30px;
+        }
+        
+        /* Profile section */
+        .profile-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+            justify-content: center;
+            margin: 60px 0;
+        }
+        
+        .profile-photo {
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            border: 8px solid var(--secondary);
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .profile-photo:hover {
+            transform: scale(1.1) rotate(5deg);
+            border-color: var(--primary);
+            box-shadow: 0 35px 70px rgba(255, 51, 102, 0.4);
+        }
+        
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .profile-photo:hover img {
+            transform: scale(1.1);
+        }
+        
+        .profile-info {
+            flex: 1;
+            min-width: 300px;
+            text-align: left;
+        }
+        
+        .profile-info h2 {
+            color: var(--secondary);
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+        
+        .profile-info p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+        
+        .highlight {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        /* Album section */
+        .album-section {
+            background: rgba(51, 204, 255, 0.1);
+            padding: 50px;
+            border-radius: 30px;
+            margin: 60px 0;
+            border: 5px solid var(--accent);
+        }
+        
+        .album-title {
+            font-size: 2.8em;
+            color: var(--accent);
+            margin-bottom: 40px;
+            text-shadow: 0 0 15px rgba(51, 204, 255, 0.5);
+        }
+        
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .album-item {
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+            border: 5px solid transparent;
+            height: 300px;
+        }
+        
+        .album-item:hover {
+            transform: translateY(-15px) scale(1.05);
+            border-color: var(--secondary);
+            box-shadow: 0 30px 60px rgba(255, 153, 0, 0.4);
+        }
+        
+        .album-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .album-item:hover img {
+            transform: scale(1.2);
+        }
+        
+        .album-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .album-item:hover .album-overlay {
+            transform: translateY(0);
+        }
+        
+        /* WhatsApp section */
+        .wa-section {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            padding: 60px;
+            border-radius: 30px;
+            margin: 60px 0;
+            border: 5px solid #075E54;
+            box-shadow: 0 25px 50px rgba(37, 211, 102, 0.3);
+            animation: pulse-green 2s infinite alternate;
+        }
+        
+        @keyframes pulse-green {
+            from { box-shadow: 0 25px 50px rgba(37, 211, 102, 0.3); }
+            to { box-shadow: 0 30px 60px rgba(37, 211, 102, 0.5); }
+        }
+        
+        .wa-title {
+            font-size: 3em;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 0 #075E54;
+        }
+        
+        .wa-number {
+            font-size: 4em;
+            color: var(--secondary);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 25px;
+            display: inline-block;
+            margin: 30px 0;
+            font-weight: bold;
+            letter-spacing: 4px;
+            border: 5px solid var(--secondary);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .wa-number:hover {
+            background: rgba(0, 0, 0, 0.5);
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 40px 80px rgba(255, 153, 0, 0.5);
+        }
+        
+        .wa-message {
+            font-size: 2.2em;
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 40px 0;
+            font-style: italic;
+            border: 3px solid white;
+            animation: messagePulse 3s infinite;
+        }
+        
+        @keyframes messagePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .wa-button {
+            background: white;
+            color: #25D366;
+            border: none;
+            padding: 25px 60px;
+            font-size: 2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .wa-button:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Compliments section */
+        .compliments-section {
+            background: rgba(255, 153, 0, 0.1);
+            padding: 60px;
+            border-radius: 30px;
+            margin: 60px 0;
+            border: 5px solid var(--secondary);
+        }
+        
+        .compliments-title {
+            font-size: 3em;
+            color: var(--secondary);
+            margin-bottom: 50px;
+            text-shadow: 0 0 20px rgba(255, 153, 0, 0.5);
+        }
+        
+        .compliments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .compliment-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 3px solid transparent;
+            backdrop-filter: blur(10px);
+        }
+        
+        .compliment-card:hover {
+            background: rgba(255, 51, 102, 0.2);
+            transform: translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: 0 30px 60px rgba(255, 51, 102, 0.3);
+        }
+        
+        .compliment-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .compliment-card h3 {
+            color: var(--accent);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        .compliment-card p {
+            font-size: 1.3em;
+            line-height: 1.6;
+            color: #ddd;
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 20px;
+            border: 10px solid white;
+            box-shadow: 0 0 100px rgba(255, 51, 102, 0.5);
+            animation: zoomIn 0.3s;
+        }
+        
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: white;
+            font-size: 4em;
+            cursor: pointer;
+            background: rgba(255, 51, 102, 0.8);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .close-btn:hover {
+            background: var(--primary);
+            transform: rotate(90deg);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 80px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 30px;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .footer-message {
+            font-size: 1.5em;
+            color: var(--accent);
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .welcome-title { font-size: 3em; }
+            .welcome-subtitle { font-size: 1.5em; }
+            .enter-button { padding: 20px 40px; font-size: 1.5em; }
+            .main-title { font-size: 2.5em; }
+            .wa-number { font-size: 2.5em; }
+            .album-grid { grid-template-columns: 1fr; }
+            .compliments-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background effects -->
+    <div class="bg-effects" id="bgEffects"></div>
+    
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="close-btn" onclick="closeLightbox()">×</div>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="Foto Ganteng">
+    </div>
+    
+    <!-- Audio element -->
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/bmqbvw.mp4" type="audio/mp4">
+    </audio>
+    
+    <!-- Welcome screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <h1 class="welcome-title">💘 JOMBLO KARATAN 💘</h1>
+        <p class="welcome-subtitle">
+            Sedang mencari pacar yang TOBLUT untuk mengisi kekosongan hati...
+        </p>
+        <button class="enter-button" onclick="enterWebsite()">
+            🖱️ KLICK DI SINI UNTUK MLIHAT SEMUA 🖱️
+        </button>
+        <p style="margin-top: 30px; color: var(--accent); font-size: 1.2em;">
+            🔊 Musik romantis akan diputar otomatis 🔊
+        </p>
+    </div>
+    
+    <!-- Main content -->
+    <div class="main-container">
+        <div class="main-content" id="mainContent">
+            <!-- Header -->
+            <div class="header-section">
+                <h1 class="main-title">SEDANG MENCARI PACAR</h1>
+                <p class="subtitle">Dia jomblo karatan dan butuh pacar yang <span style="color: var(--secondary);">TOBLUT</span></p>
+                <p style="font-size: 1.3em; color: #ccc; margin-top: 20px;">
+                    "Kesendirian sudah terlalu lama, saatnya menemukan belahan jiwa yang tepat!"
+                </p>
+            </div>
+            
+            <!-- Profile section -->
+            <div class="profile-section">
+                <div class="profile-photo" onclick="openLightbox('https://files.catbox.moe/xiwgco.jpg')">
+                    <img src="https://files.catbox.moe/xiwgco.jpg" alt="Foto Ganteng">
+                </div>
+                <div class="profile-info">
+                    <h2>👑 SI GANTENG JOMBLO 👑</h2>
+                    <p>
+                        Status: <span class="highlight">JOMBLO KARATAN LEVEL MAX</span><br>
+                        Pencarian: <span class="highlight">PACAR TOBLUT</span><br>
+                        Kesiapan: <span class="highlight">100% SERIOUS</span>
+                    </p>
+                    <p>
+                        Setelah bertahun-tahun menjomblo, akhirnya berani membuka diri untuk mencari 
+                        pasangan yang <span class="highlight">TOBLUT</span> dan memahami.
+                    </p>
+                    <p>
+                        Bukan cari yang sempurna, tapi yang mau menerima kekurangan dan 
+                        <span class="highlight">MAU BERTAHAN BERSAMA</span>.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Album section -->
+            <div class="album-section">
+                <h2 class="album-title">📸 ALBUM FOTO GANTENG AKU 📸</h2>
+                <p style="font-size: 1.4em; color: var(--accent); margin-bottom: 40px;">
+                    Klick foto untuk melihat versi besar!
+                </p>
+                
+                <div class="album-grid">
+                    <div class="album-item" onclick="openLightbox('https://files.catbox.moe/xiwgco.jpg')">
+                        <img src="https://files.catbox.moe/xiwgco.jpg" alt="Foto 1">
+                        <div class="album-overlay">
+                            <h3>Pose Cool & Confident</h3>
+                            <p>Penampilan terbaik untuk calon pacar</p>
+                        </div>
+                    </div>
+                    
+                    <div class="album-item" onclick="openLightbox('https://files.catbox.moe/8txkfb.jpg')">
+                        <img src="https://files.catbox.moe/8txkfb.jpg" alt="Foto 2">
+                        <div class="album-overlay">
+                            <h3>Style Elegan</h3>
+                            <p>Gaya yang bikin hati meleleh</p>
+                        </div>
+                    </div>
+                    
+                    <div class="album-item" onclick="openLightbox('https://files.catbox.moe/e58tot.jpg')">
+                        <img src="https://files.catbox.moe/e58tot.jpg" alt="Foto 3">
+                        <div class="album-overlay">
+                            <h3>Tampilan Natural</h3>
+                            <p>Sehari-hari tetap ganteng!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- WhatsApp section -->
+            <div class="wa-section">
+                <h2 class="wa-title">💌 LANGSUNG AJAK KENALAN 💌</h2>
+                <p style="font-size: 1.6em; color: white; margin-bottom: 30px;">
+                    Jangan malu-malu, langsung hubungi!
+                </p>
+                
+                <div class="wa-number" onclick="openWhatsApp()">
+                    📱 6283178164909
+                </div>
+                
+                <div class="wa-message">
+                    "AKU MAU JADI PACAR KMU SAYANG 💖"
+                </div>
+                
+                <p style="font-size: 1.4em; color: white; margin: 30px 0;">
+                    Pesan ini langsung terkirim saat kamu klick tombol:
+                </p>
+                
+                <a href="https://wa.me/6283178164909?text=AKU%20MAU%20JADI%20PACAR%20KMU%20SAYANG%20%F0%9F%92%96" 
+                   class="wa-button" target="_blank">
+                    💝 LANGSUNG CHAT DI WA 💝
+                </a>
+            </div>
+            
+            <!-- Compliments section -->
+            <div class="compliments-section">
+                <h2 class="compliments-title">🌟 KATA-KATA UNTUK SI GANTENG 🌟</h2>
+                
+                <div class="compliments-grid">
+                    <div class="compliment-card" onclick="copyCompliment(this)">
+                        <div class="compliment-icon">😎</div>
+                        <h3>Ganteng Level Dewa</h3>
+                        <p>Wajahmu kombinasi sempurna antara macho dan manis. Setiap sudutnya bikin orang terpana!</p>
+                    </div>
+                    
+                    <div class="compliment-card" onclick="copyCompliment(this)">
+                        <div class="compliment-icon">💪</div>
+                        <h3>Jomblo Berkualitas</h3>
+                        <p>Jomblo karatan? Lebih tepatnya "single premium" yang sedang menunggu orang tepat!</p>
+                    </div>
+                    
+                    <div class="compliment-card" onclick="copyCompliment(this)">
+                        <div class="compliment-icon">❤️</div>
+                        <h3>Butuh Cinta Tulus</h3>
+                        <p>Dia butuh pacar yang TOBLUT - bisa nerima apa adanya dan setia menemani!</p>
+                    </div>
+                    
+                    <div class="compliment-card" onclick="copyCompliment(this)">
+                        <div class="compliment-icon">👑</div>
+                        <h3>Calon Pacar Idaman</h3>
+                        <p>Dengan semua kelebihanmu, pasti kamu akan jadi pacar idaman banyak orang!</p>
+                    </div>
+                    
+                    <div class="compliment-card" onclick="copyCompliment(this)">
+                        <div class="compliment-icon">✨</div>
+                        <h3>Aura Menarik</h3>
+                        <p>Kehadiranmu selalu bawa energi positif. Orang-orang senang berada di dekatmu!</p>
+                    </div>
+                    
+                    <div class="compliment-card" onclick="copyCompliment(this)">
+                        <div class="compliment-icon">🚀</div>
+                        <h3>Siap untuk Hubungan</h3>
+                        <p>Setelah lama jomblo, sekarang siap untuk hubungan serius dengan yang TOBLUT!</p>
+                    </div>
+                </div>
+                
+                <p style="font-size: 1.4em; color: var(--secondary); margin-top: 50px; font-weight: bold;">
+                    💕 Klick kartu pujian di atas untuk menyalin dan kirim ke WA! 💕
+                </p>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer">
+                <p class="footer-message">
+                    <strong>⚠️ KESEMPATAN HANYA SEKALI! ⚠️</strong><br>
+                    Jangan sampai orang lain yang duluan mengisi kekosongan hati si ganteng ini.<br>
+                    Dia benar-benar butuh pacar yang <span style="color: var(--secondary);">TOBLUT</span> dan mau bertahan bersama!<br>
+                    <span style="color: var(--primary); font-size: 1.2em;">JANGAN BIARKAN KESEMPATAN INI BERLALU! 🚀</span>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const bgEffects = document.getElementById('bgEffects');
+            const heartEmojis = ['💖', '💕', '💗', '💓', '💘', '💝', '❤️'];
+            
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                
+                const left = Math.random() * 100;
+                const size = Math.random() * 30 + 20;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 20 + 10;
+                
+                heart.style.left = left + '%';
+                heart.style.fontSize = size + 'px';
+                heart.style.animationDelay = delay + 's';
+                heart.style.animationDuration = duration + 's';
+                heart.style.opacity = Math.random() * 0.5 + 0.3;
+                
+                bgEffects.appendChild(heart);
+            }
+        }
+        
+        // Enter website
+        function enterWebsite() {
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const mainContent = document.getElementById('mainContent');
+            const bgMusic = document.getElementById('bgMusic');
+            
+            // Hide welcome screen
+            welcomeScreen.style.display = 'none';
+            
+            // Show main content
+            mainContent.style.display = 'block';
+            
+            // Play background music
+            bgMusic.volume = 0.7;
+            bgMusic.play().catch(e => {
+                console.log("Autoplay dicegah, butuh interaksi pengguna");
+            });
+            
+            // Create confetti effect
+            createConfetti();
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Create confetti
+        function createConfetti() {
+            const emojis = ['💖', '💕', '💗', '🎉', '✨', '🌟', '😍', '🥰'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                    confetti.style.position = 'fixed';
+                    confetti.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-50px';
+                    confetti.style.zIndex = '999';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.animation = `confettiFall ${Math.random() * 2 + 1}s linear forwards`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 30);
+            }
+        }
+        
+        // Add confetti animation
+        const confettiStyle = document.createElement('style');
+        confettiStyle.textContent = `
+            @keyframes confettiFall {
+                to {
+                    transform: translateY(100vh) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(confettiStyle);
+        
+        // Lightbox functions
+        function openLightbox(imgSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            
+            lightboxImg.src = imgSrc;
+            lightbox.style.display = 'flex';
+            
+            // Create heart effect
+            createHeartEffect();
+        }
+        
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+        
+        // Create heart effect
+        function createHeartEffect() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '💖';
+                    heart.style.position = 'fixed';
+                    heart.style.fontSize = '30px';
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.zIndex = '1001';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.animation = `heartExplode ${Math.random() * 1 + 0.5}s linear forwards`;
+                    
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 2000);
+                }, i * 100);
+            }
+        }
+        
+        // Add heart explosion animation
+        const heartStyle = document.createElement('style');
+        heartStyle.textContent = `
+            @keyframes heartExplode {
+                0% {
+                    transform: translate(-50%, -50%) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(${Math.random() * 200 - 100}px, ${Math.random() * 200 - 100}px) scale(0);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(heartStyle);
+        
+        // Open WhatsApp
+        function openWhatsApp() {
+            const message = "AKU MAU JADI PACAR KMU SAYANG 💖";
+            const encodedMessage = encodeURIComponent(message);
+            const url = `https://wa.me/6283178164909?text=${encodedMessage}`;
+            window.open(url, '_blank');
+            
+            // Show success effect
+            showSuccessEffect();
+        }
+        
+        // Show success effect
+        function showSuccessEffect() {
+            // Pulse animation
+            document.body.style.animation = 'none';
+            setTimeout(() => {
+                document.body.style.animation = 'pulse 0.5s';
+            }, 10);
+            
+            // More confetti
+            createConfetti();
+            
+            // Success message
+            setTimeout(() => {
+                alert('💌 PESAN CINTA TERKIRIM! 💌\n\nSelamat! Kamu telah mengambil langkah pertama menuju hubungan yang indah! 🚀');
+            }, 500);
+        }
+        
+        // Copy compliment
+        function copyCompliment(element) {
+            const title = element.querySelector('h3').textContent;
+            const text = element.querySelector('p').textContent;
+            const fullText = `${title}: ${text}`;
+            
+            navigator.clipboard.writeText(fullText).then(() => {
+                // Visual feedback
+                element.style.background = 'linear-gradient(135deg, var(--primary), var(--secondary))';
+                element.style.color = 'white';
+                
+                const originalTitle = element.querySelector('h3').textContent;
+                element.querySelector('h3').textContent = '✅ TERSALIN! ✅';
+                
+                // Create floating hearts
+                const rect = element.getBoundingClientRect();
+                for (let i = 0; i < 3; i++) {
+                    createFloatingHeart(rect.left + rect.width/2, rect.top + rect.height/2);
+                }
+                
+                setTimeout(() => {
+                    element.style.background = '';
+                    element.style.color = '';
+                    element.querySelector('h3').textContent = originalTitle;
+                }, 2000);
+                
+                // Alert
+                alert(`✨ Pujian telah disalin! ✨\n\n"${fullText}"\n\nSekarang bisa paste dan kirim ke WA si ganteng! 💝`);
+            });
+        }
+        
+        // Create floating heart
+        function createFloatingHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '💖';
+            heart.style.position = 'fixed';
+            heart.style.fontSize = '25px';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            heart.style.zIndex = '999';
+            heart.style.pointerEvents = 'none';
+            heart.style.animation = `floatUp ${Math.random() * 1 + 1}s linear forwards`;
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+        }
+        
+        // Add float up animation
+        const floatUpStyle = document.createElement('style');
+        floatUpStyle.textContent = `
+            @keyframes floatUp {
+                0% {
+                    transform: translateY(0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-100px) scale(1.5);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(floatUpStyle);
+        
+        // Initialize
+        window.onload = function() {
+            createHearts();
+            
+            // Auto-create confetti periodically
+            setInterval(createConfetti, 15000);
+            
+            // Console message
+            console.log('%c💘 WEBSITE PENCARIAN PACAR TOBLUT 💘', 'color: #ff3366; font-size: 20px; font-weight: bold;');
+            console.log('%cSi ganteng jomblo karatan siap dipacari!', 'color: #33ccff;');
+        };
+        
+        // Event listeners
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Enter to enter website
+            if (e.key === 'Enter' && document.getElementById('welcomeScreen').style.display !== 'none') {
+                enterWebsite();
+            }
+            
+            // Escape to close lightbox
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+            
+            // W for WhatsApp
+            if (e.key === 'w' || e.key === 'W') {
+                openWhatsApp();
+            }
+            
+            // C for confetti
+            if (e.key === 'c' || e.key === 'C') {
+                createConfetti();
+            }
+            
+            // 1,2,3 for photos
+            if (e.key === '1') openLightbox('https://files.catbox.moe/xiwgco.jpg');
+            if (e.key === '2') openLightbox('https://files.catbox.moe/8txkfb.jpg');
+            if (e.key === '3') openLightbox('https://files.catbox.moe/e58tot.jpg');
+        });
+    </script>
+</body>
+</html>
